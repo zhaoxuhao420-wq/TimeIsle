@@ -1,5 +1,5 @@
 static double lastTick, goal;
-static int samples, frames;
+static int samples, frames, mismatches;
 - (void)beginMeasurement {
     [self display];
     goal = floor(NOW) + 1;
@@ -17,18 +17,19 @@ static int samples, frames;
     if (!lastTick)
         return;
     frames++;
-    struct timeval tv;
-    gettimeofday(&tv, NULL);
-    time_t secs = tv.tv_sec;
+    // Compare Foundation and libc at the same instant, even across a second boundary.
+    time_t secs = (time_t)floor(now);
     struct tm local;
     localtime_r(&secs, &local);
     char v[32];
     strftime(v, sizeof(v), "%H:%M:%S", &local);
     NSString *result = [self compactText:now];
+    if (![result isEqualToString:[NSString stringWithUTF8String:v]])
+        mismatches++;
     fprintf(stderr, "draw %d %.6f %s %s\n", frames, (now - floor(lastTick)) * 1000., v, result.UTF8String);
     lastTick = 0;
 }
 - (void)report {
-    fprintf(stderr, "got %d ticks, %d frames\n", samples, frames);
-    exit(samples >= 24 ? 0 : 1);
+    fprintf(stderr, "got %d ticks, %d frames, %d clock mismatches\n", samples, frames, mismatches);
+    exit(samples >= 24 && frames >= 24 && mismatches == 0 ? 0 : 1);
 }

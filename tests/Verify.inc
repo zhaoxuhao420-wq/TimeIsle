@@ -111,10 +111,20 @@
         [self snap:@"alert"];
         [self act:Snooze];
         NSCAssert(!ringing() && getN(snooze) > NOW, @"snooze");
+        NSCAssert(fabs(snoozeEnd - steadyNow() - 300) < 1., @"five-minute snooze");
         [self act:AlarmOn];
+        NSCAssert(!getN(snooze), @"cancel snooze");
         [self act:Expand];
         [self act:Start];
         [self act:Daily];
+        // Simultaneous deadlines should produce one reminder and clear both events.
+        put(end, NOW - 1);
+        countdownEnd = steadyNow() - 1;
+        put(alarm, NOW - 1);
+        [self tick:nil];
+        NSCAssert(ringing() == 3 && !timerSet() && !alarmSet() && !audio, @"combined silent alert");
+        [self act:Clear];
+        [self act:Expand];
         [self act:Settings];
         [self snap:@"prefs"];
         [self act:Theme + 4];

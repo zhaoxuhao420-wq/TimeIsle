@@ -19,6 +19,12 @@ case "${1:-app}" in
         codesign --verify --strict "$app"
         echo "Built $app"
         ;;
+    check)
+        /usr/bin/plutil -lint src/Info.plist
+        ./build.sh app
+        ./build.sh test
+        ./build.sh timing
+        ;;
     test)
         mkdir -p build/snapshots
         xcrun clang "${flags[@]}" -DVERIFY -Itests src/Island.m -o build/TimeIsleTests
@@ -33,7 +39,7 @@ case "${1:-app}" in
         build/MakeIcon
         ;;
     *)
-        echo "Usage: $0 [app|test|timing|icon]" >&2
+        echo "Usage: $0 [app|check|test|timing|icon]" >&2
         exit 2
         ;;
 esac

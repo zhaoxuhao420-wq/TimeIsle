@@ -1,21 +1,63 @@
 <div align="center">
-  <img src="docs/clock.png" alt="浮动时钟" width="131">
+  <img src="docs/clock.png" width="131" alt="时岛收起时的样子，左侧是随时间转动的表盘">
   <h1>时岛 · TimeIsle</h1>
-  <p>屏幕顶部的一枚小时钟。点一下，展开倒计时、秒表和闹钟。</p>
-  <p>A small offline clock, timer, stopwatch and alarm for macOS.</p>
-  <p>macOS 13+ · Objective-C / AppKit · <a href="LICENSE">MIT</a></p>
+  <p>放在 Mac 屏幕上方的小钟。点一下就能计时。</p>
+  <p><a href="https://github.com/zhaoxuhao420-wq/TimeIsle/releases/latest">下载最新版</a> · <a href="#从源码运行">从源码运行</a> · <a href="docs/README.en.md">English</a> · <a href="https://github.com/zhaoxuhao420-wq/TimeIsle/issues/new/choose">反馈问题</a></p>
 </div>
 
+我想在 Mac 上有个像灵动岛一样的小钟。平时抬头看一眼时间，临时要计时，鼠标挪过去点一下就行。开始倒计时后，点回正在做的事，剩下的时间还在屏幕上方。
+
+有个小细节我很喜欢。左边表盘的两根指针也在走，分针会跟着秒数一点点往前挪。
+
 <p align="center">
-  <img src="docs/timer.png" alt="倒计时与常用时长" width="46%">
-  <img src="docs/alarm.png" alt="设置闹钟和每天重复" width="46%">
+  <img src="docs/timer.png" width="46%" alt="选择倒计时时长">
+  <img src="docs/alarm.png" width="46%" alt="设置一次或每天重复的闹钟">
 </p>
 
-时岛悬浮在菜单栏下方，收起时显示数字时间和同步转动的时针、分针。运行倒计时或秒表时，收起后仍能看到计时进度。应用无需网络连接，不需要账号，设置保存在本机。
+## 安装
+
+**Apple 芯片 · macOS 13 或更高版本**　[下载 1.1 的应用压缩包](https://github.com/zhaoxuhao420-wq/TimeIsle/releases/download/v1.1.0/TimeIsle-1.1.0-macOS-arm64.zip)（约 49 KB） · [版本说明和校验值](https://github.com/zhaoxuhao420-wq/TimeIsle/releases/tag/v1.1.0)
+
+解压后把 **时岛.app** 拖到「应用程序」里，双击打开。看菜单栏下方的正中间，时岛不会在程序坞里多放一个图标。想让它随登录启动，可以在「系统设置」里搜索「登录项」，把时岛加入列表。
+
+下载版使用本地临时签名，未经 Apple 公证，macOS 可能会阻止它打开。你也可以[在自己的 Mac 上编译](#从源码运行)。目前只在 Apple 芯片上做过实机测试。
+
+## 先试一次静音提醒
+
+点开时钟，选「倒计时」→「1 分」，把左下角的声音切到「静音」，再点「开始倒计时」。点一下别处收起面板。一分钟后，屏幕上方会出现提醒图案。想直接看效果，点齿轮里的「预览提醒」就行。
+
+<p align="center">
+  <img src="docs/light.png" width="46%" alt="浅色主题下的颜色、声音和图案选项">
+  <img src="docs/alert.png" width="46%" alt="到点时的静音图案和五分钟后再提醒按钮">
+</p>
+
+| 想做的事 | 操作 |
+| --- | --- |
+| 测一件事花了多久 | 选「秒表」，按空格开始或暂停，也可用回车 |
+| 精确输入时长 | 点数字后直接打字，Tab 切换时、分、秒，滚轮和上下键微调 |
+| 让闹钟每天响 | 设好时间，打开「每天重复」，再点「设置闹钟」 |
+| 换个颜色，或把铃铛换成咖啡杯 | 点齿轮，自定义文字、背景和提醒图案 |
+| 移到另一块屏幕，或退出 | 右键点小钟，选择显示器或「退出时岛」 |
+
+**用来设闹钟前，有两件事值得知道。** 目前一次可设一个闹钟，和倒计时共用声音设置。提醒需要时岛在运行。它不会把睡眠中的 Mac 唤醒，电脑醒来后才会检查错过的提醒。
+
+<details>
+<summary>离线时，时岛怎么对时？</summary>
+
+数字和指针读取同一份 Mac 本地时间。系统时间、时区改变或电脑唤醒时，时岛会重新安排刷新。它不连接授时服务器，所以绝对时间和 Mac 一样准。倒计时和秒表运行期间使用独立的连续时钟，改动系统时间不会让它们突然跳几分钟。
+
+时岛用 Objective-C 和 AppKit 编写。应用本身无需联网或登录，设置存在本机。菜单里的声音来自 macOS。
+</details>
+
+<details>
+<summary>如何更新或卸载？</summary>
+
+更新前先右键退出时岛，再用新版替换原位置的应用。卸载时先退出，若自己添加过登录项，先移除该项，再将应用移到废纸篓。应用偏好设置会保留在本机。
+</details>
 
 ## 从源码运行
 
-需要 macOS 13 或更高版本，以及 Xcode 或 Apple Command Line Tools。缺少开发工具时可先执行 `xcode-select --install`。已在 Apple 芯片 Mac 上测试。
+需要 Xcode 或 Apple Command Line Tools。还没有开发工具时，先运行 `xcode-select --install`。构建使用本机架构，无需安装第三方库。
 
 ```sh
 git clone https://github.com/zhaoxuhao420-wq/TimeIsle.git
@@ -24,41 +66,10 @@ cd TimeIsle
 open "build/时岛.app"
 ```
 
-构建脚本使用本机架构和本地临时签名，不下载第三方依赖。长期使用时，建议先退出时岛，把 `build/时岛.app` 移到「应用程序」文件夹后再打开。若希望登录后自动启动，可以在系统设置的「登录项」中添加该应用。
+如果已经在运行下载版，请先退出它，再打开自己编译的版本。想看计时逻辑，可以从 [Island.m](src/Island.m) 中的 `wallNow`、`steadyNow` 和 `schedule` 读起。
 
-## 使用方法
+## 反馈和贡献
 
-| 操作 | 效果 |
-| --- | --- |
-| 点击顶部时钟 | 在倒计时、秒表、闹钟之间切换 |
-| 点击时、分、秒数字 | 键盘输入数值，或用上下箭头、滚轮调整 |
-| 点击有声或静音按钮 | 选择仅显示图案，或用系统铃声配合图案提醒 |
-| 点击齿轮 | 自定义字体和背景颜色、选择提醒图案、预览效果 |
-| 右键点击时钟 | 切换显示器、显示秒数或退出应用 |
+如果浮窗在你的屏幕上挡住了什么，欢迎[告诉我](https://github.com/zhaoxuhao420-wq/TimeIsle/issues/new/choose)你用的是内建屏还是外接屏、菜单栏是否自动隐藏，以及如何重现。截图只需要保留相关区域。
 
-<p align="center">
-  <img src="docs/stopwatch.png" alt="秒表计时" width="46%">
-  <img src="docs/prefs.png" alt="配色和提醒设置" width="46%">
-</p>
-
-一次可设置一个闹钟，支持每天重复和稍后 5 分钟提醒。倒计时和闹钟共用提醒设置。**提醒需要应用处于运行状态。** 时岛不会唤醒睡眠中的 Mac，唤醒后会检查错过的提醒。
-
-## 计时方式
-
-- 数字时间和小表盘读取同一份 macOS 本地时间。系统校时、切换时区或从睡眠中唤醒时，应用会重新安排刷新。
-- 秒表和倒计时在运行期间使用 `mach_continuous_time` 测量时间间隔，系统时钟跳变不会直接改变计时进度。
-- 应用本身不访问授时服务器。绝对时间的准确度取决于 Mac 的系统时钟。绘制延迟与屏幕实际显示延迟是两种不同的测量结果。
-
-## 开发与验证
-
-主程序在 [src/Island.m](src/Island.m)。请在已登录的 macOS 图形桌面中运行测试。
-
-| 命令 | 用途 |
-| --- | --- |
-| `./build.sh test` | 检查全天的表针角度、键盘与鼠标操作、计时状态和静音提醒，界面快照写入 `build/snapshots/` |
-| `./build.sh timing` | 采样约 25 秒，输出整秒回调和开始绘制的延迟，单位为毫秒 |
-| `./build.sh icon` | 用 [tools/Icon.m](tools/Icon.m) 重新生成应用图标 |
-
-## 开源许可
-
-代码采用 [MIT 许可证](LICENSE)。应用使用 macOS 提供的系统符号和提示音，仓库不分发系统音频文件。
+[贡献指南](CONTRIBUTING.md) · [更新记录](CHANGELOG.md) · [MIT 许可证](LICENSE)

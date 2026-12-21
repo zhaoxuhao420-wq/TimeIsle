@@ -1,0 +1,18 @@
+name: 功能建议 · Feature request
+description: 哪一步让你觉得不够顺手？What would make the clock easier to use?
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: situation
+    attributes:
+      label: 想在哪种情况下使用？ / When would you use this?
+      description: 说说现在是怎么做的，哪一步比较麻烦。What is awkward about the current behavior?
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: 希望时岛怎么做？ / What would you like to happen?
+      description: 可以是一段描述或一张草图。A short description or sketch is enough.
+    validations:
+      required: true
